@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- Create Category Table -->
+    <changeSet id="05102025043222" author="utshow">
+        <createTable tableName="category">
+            <column name="id" type="uniqueidentifier">
+                <constraints primaryKey="true" nullable="true"/>
+            </column>
+
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="description" type="VARCHAR(255)"/>
+
+            <column name="created_by" type="uniqueidentifier">
+                <constraints nullable="true" foreignKeyName="fk_category_created_by" references="app_users(id)"/>
+            </column>
+
+            <column name="updated_by" type="uniqueidentifier">
+                <constraints nullable="true" foreignKeyName="fk_category_updated_by" references="app_users(id)"/>
+            </column>
+
+            <column name="is_default" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="datetimeoffset">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="datetimeoffset"/>
+        </createTable>
+
+    </changeSet>
+</databaseChangeLog>

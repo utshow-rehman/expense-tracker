@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+       http://www.liquibase.org/xml/ns/dbchangelog
+       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+<changeSet author="utshow" id="05102025050403">
+    <createTable tableName="app_users">
+
+        <column name="id" type="uniqueidentifier">
+            <constraints primaryKey="true" primaryKeyName="pk_user_id" nullable="false"/>
+        </column>
+
+        <column name="username" type="nvarchar(50)">
+            <constraints nullable="false" unique="false" />
+        </column>
+
+        <column name="email" type="nvarchar(100)">
+            <constraints nullable="false" unique="true" uniqueConstraintName="uc_user_email"/>
+        </column>
+
+        <column name="password_hash" type="nvarchar(255)">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="first_name" type="nvarchar(50)">
+            <constraints nullable="true"/>
+        </column>
+
+        <column name="last_name" type="nvarchar(50)">
+            <constraints nullable="true"/>
+        </column>
+
+        <column name="is_active" type="bit" defaultValue="1">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="created_at" type="datetimeoffset" defaultValueComputed="GETDATE()">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="updated_at" type="datetimeoffset" defaultValueComputed="GETDATE()">
+            <constraints nullable="false"/>
+        </column>
+
+    </createTable>
+</changeSet>
+</databaseChangeLog>

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -29,6 +30,17 @@ public class CategoryService implements ICategoryService {
     public CategoryDTO createCategory(CategoryDTO categoryDTO) {
         CategoryEntity category = CategoryMapper.toEntity(categoryDTO);
         CategoryEntity saved = categoryRepository.save(category);
+        return CategoryMapper.toDto(saved);
+    }
+
+    @Override
+    public CategoryDTO updateCategory(UUID id, CategoryDTO categoryDTO) {
+        CategoryEntity existing = categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found with id " + id));
+
+        existing.setName(categoryDTO.getName());
+        existing.setDescription(categoryDTO.getDescription());
+        CategoryEntity saved = categoryRepository.save(existing);
         return CategoryMapper.toDto(saved);
     }
 

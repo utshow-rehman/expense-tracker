@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="12102025064545" author="utshow">
+        <createTable tableName="sub_category">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="description" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="is_default" type="BOOLEAN">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="category_id" type="UUID">
+                <constraints nullable="false" foreignKeyName="fk_sub_category_category"
+                             references="category(id)"/>
+            </column>
+            <column name="created_by" type="uniqueidentifier">
+                <constraints nullable="true" foreignKeyName="fk_sub_category_created_by" references="app_users(id)"/>
+            </column>
+
+            <column name="updated_by" type="uniqueidentifier">
+                <constraints nullable="true" foreignKeyName="fk_sub_category_updated_by" references="app_users(id)"/>
+            </column>
+
+            <column name="created_at" type="datetimeoffset"/>
+            <column name="updated_at" type="datetimeoffset"/>
+        </createTable>
+
+        <createIndex tableName="sub_category" indexName="idx_sub_category_category_id">
+            <column name="category_id"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

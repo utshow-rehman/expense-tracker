@@ -1,11 +1,11 @@
 package com.expensetracker.expense_tracker.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.GenericGenerator;
 
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity(name = "category")
@@ -22,6 +22,8 @@ public class CategoryEntity extends BaseEntity {
     private String name;
     @Column()
     private String description;
-    @Column()
-    private boolean is_default;
+    @Column(name = "is_default")
+    private boolean isDefault;
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SubCategoryEntity> subCategories = new ArrayList<>();
 }

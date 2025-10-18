@@ -15,18 +15,18 @@ import java.util.UUID;
 @Getter
 @Setter
 public class BaseEntity {
-    @Column(updatable = false)
+    @Column(name = "created_by", updatable = false)
     private UUID createdBy;
 
-    @Column()
+    @Column(name = "updated_by")
     private UUID updatedBy;
 
     @CreatedDate
-    @Column(nullable=false, updatable = false)
+    @Column(name = "created_at", nullable=false, updatable = false)
     private Instant createdAt;
 
     @LastModifiedDate
-    @Column(nullable = false)
+    @Column(name = "updated_at",nullable = false)
     private Instant updatedAt;
 
 }

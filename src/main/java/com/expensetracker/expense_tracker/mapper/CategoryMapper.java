@@ -18,7 +18,7 @@ public class CategoryMapper {
                 .id(UUID.randomUUID())
                 .name(dto.getName())
                 .description(dto.getDescription())
-                .is_default(false)
+                .isDefault(false)
                 .build();
     }
 }

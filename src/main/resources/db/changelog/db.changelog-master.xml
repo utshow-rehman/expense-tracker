@@ -10,6 +10,7 @@
     <include file="db/changelog/2.user.xml"/>
     <include file="db/changelog/1.category.xml"/>
     <include file="db/changelog/3.sub_category.xml"/>
+    <include file="db/changelog/4.expense.xml"/>
 
     <!-- Future tables -->
     <!-- <include file="db/changelog/db.changelog-002-expense.xml"/> -->

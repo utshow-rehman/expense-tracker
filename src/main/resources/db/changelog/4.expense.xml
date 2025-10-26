@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="19102025031412" author="utshow">
+        <createTable tableName="expense">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="category_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="sub_category_id" type="UUID">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="amount" type="DECIMAL(12, 2)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="quantity" type="DECIMAL(10, 2)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="unit" type="VARCHAR(50)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="expense_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="payment_method" type="VARCHAR(50)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="is_recurring" type="BOOLEAN">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="recurring_frequency" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="note" type="VARCHAR(1000)">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="attachment_url" type="VARCHAR(500)">
+                <constraints nullable="true"/>
+            </column>
+
+            <!-- Audit fields from BaseEntity -->
+            <column name="created_by" type="UUID">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="updated_by" type="UUID">
+                <constraints nullable="true"/>
+            </column>
+
+            <column name="created_at" type="datetimeoffset"/>
+            <column name="updated_at" type="datetimeoffset"/>
+        </createTable>
+
+        <!-- Foreign Key Constraints -->
+        <addForeignKeyConstraint
+                baseTableName="expense"
+                baseColumnNames="category_id"
+                constraintName="fk_expense_category"
+                referencedTableName="category"
+                referencedColumnNames="id"
+                onDelete="RESTRICT"
+                onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="expense"
+                baseColumnNames="sub_category_id"
+                constraintName="fk_expense_sub_category"
+                referencedTableName="sub_category"
+                referencedColumnNames="id"
+                onDelete="SET NULL"
+                onUpdate="CASCADE"/>
+
+        <!-- Indexes for better query performance -->
+        <createIndex indexName="idx_expense_category_id" tableName="expense">
+            <column name="category_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_expense_sub_category_id" tableName="expense">
+            <column name="sub_category_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_expense_date" tableName="expense">
+            <column name="expense_date"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>

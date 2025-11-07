@@ -10,7 +10,7 @@ description = 'A Spring Boot project for managing expenses'
 
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(17)
+		languageVersion = JavaLanguageVersion.of(21)
 	}
 }
 

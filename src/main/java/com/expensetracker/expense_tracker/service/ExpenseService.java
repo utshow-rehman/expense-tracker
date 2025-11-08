@@ -1,5 +1,6 @@
 package com.expensetracker.expense_tracker.service;
 import com.expensetracker.expense_tracker.dto.ExpenseDTO;
+import com.expensetracker.expense_tracker.dto.PageResponseDTO;
 import com.expensetracker.expense_tracker.entity.CategoryEntity;
 import com.expensetracker.expense_tracker.entity.ExpenseEntity;
 import com.expensetracker.expense_tracker.entity.SubCategoryEntity;
@@ -7,6 +8,8 @@ import com.expensetracker.expense_tracker.mapper.ExpenseMapper;
 import com.expensetracker.expense_tracker.repository.ExpenseRepository;
 import jakarta.persistence.EntityManager;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,11 +25,26 @@ public class ExpenseService implements IExpenseService{
     private final ExpenseMapper expenseMapper;
 
     @Override
-    public List<ExpenseDTO> getExpenses() {
-        return expenseRepository.findAll()
+    public PageResponseDTO<ExpenseDTO> getExpenses(Pageable pageable) {
+        Page<ExpenseEntity> expensePage = expenseRepository.findAll(pageable);
+        
+        List<ExpenseDTO> content = expensePage.getContent()
                 .stream()
                 .map(expenseMapper::toDTO)
                 .collect(Collectors.toList());
+
+        return PageResponseDTO.<ExpenseDTO>builder()
+                .content(content)
+                .page(expensePage.getNumber())
+                .size(expensePage.getSize())
+                .totalElements(expensePage.getTotalElements())
+                .totalPages(expensePage.getTotalPages())
+                .first(expensePage.isFirst())
+                .last(expensePage.isLast())
+                .hasNext(expensePage.hasNext())
+                .hasPrevious(expensePage.hasPrevious())
+                .numberOfElements(expensePage.getNumberOfElements())
+                .build();
     }
 
     @Override
